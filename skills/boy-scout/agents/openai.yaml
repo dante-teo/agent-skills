@@ -1,6 +1,6 @@
 interface:
   display_name: "Boy Scout"
-  short_description: "Simplify uncommitted changes with less code"
-  default_prompt: "Use $boy-scout to simplify my uncommitted changes, favoring code removal while preserving behavior."
+  short_description: "Improve uncommitted code with focused refactoring"
+  default_prompt: "Use $boy-scout to clean up and refactor my uncommitted changes and directly affected code while preserving behavior."
 policy:
   allow_implicit_invocation: false

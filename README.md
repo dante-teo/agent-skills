@@ -7,9 +7,10 @@ A collection of reusable skills for AI coding agents, installable with the
 
 ### `boy-scout`
 
-Simplifies your current uncommitted changes while preserving behavior and
-unrelated work. It favors deleting unnecessary code, usually produces a net
-reduction in lines, and verifies the cleanup. No change is a valid outcome.
+Cleans up and refactors your current uncommitted changes and directly affected
+code while preserving behavior. It improves structure and reliability, uses
+functional patterns where they make code easier to follow or test, and favors
+reuse that serves a current need. It verifies the result.
 
 This skill runs only when you explicitly ask your agent to use it.
 
@@ -20,8 +21,9 @@ of implementation and patches. It reads the full pending change, recovers the
 intended final behavior, and rethinks the affected design across files while
 preserving accepted requirements and unrelated work.
 
-Use `boy-scout` for focused simplification; use `reshape` when the implementation
-needs to be reconsidered as a whole. Both skills require explicit invocation.
+Use `boy-scout` for focused cleanup and refactoring. Use `reshape` when the
+implementation needs to be reconsidered as a whole. Both skills require explicit
+invocation.
 
 ## Installation
 
@@ -64,12 +66,13 @@ After making code changes, explicitly ask your coding agent to apply the skill.
 For example:
 
 ```text
-Use the boy-scout skill to simplify my current uncommitted changes, favoring code removal.
+Use the boy-scout skill to clean up and refactor my uncommitted changes and directly affected code.
 ```
 
-The skill starts from the current Git diff, follows only the directly affected
-call chain, and performs cleanup that can be verified without broadening the
-task into an unrelated redesign.
+The skill starts from the current Git diff and can refactor direct callers and
+callees when it makes the affected code easier to follow, test, or reuse. It
+prefers removing more lines than it adds when the code genuinely gets simpler,
+and keeps additions that deliver a concrete improvement.
 
 To reshape the entire pending implementation:
 
