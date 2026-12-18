@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender Production"
+  short_description: "Build and refine 3D scenes with visual comparisons"
+  default_prompt: "Use $blender-production to build an editable Blender scene from my brief and refine it with rendered comparisons."
