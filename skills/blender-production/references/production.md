@@ -9,20 +9,36 @@ blender -b --factory-startup -Y work/v01.blend -t 2 --python-exit-code 1 \
   -P "$SKILL/scripts/review.py" -- --out reviews/v01 --frames 12 13 14
 ```
 
-- Omit cameras to follow timeline cuts. Repeat `--camera` for fixed views. Use `--audit-only` to list cameras and costs without rendering. Each run needs a new directory.
+- Omit cameras to follow timeline cuts. Repeat `--camera` for fixed views. Use `--audit-only` to list cameras, objects, unique base faces, instances and modifier counts without rendering. Each run needs a new directory.
 - Check exit status and `review.json` for incomplete previews, missing assets and warnings. Identical frames can be intentional. Verify sequence patterns, UDIMs and linked libraries before treating missing paths as errors. Use repeated `--require-file` for known inputs and `--min-free-bytes` for a disk reserve.
 - CPU Cycles is the fallback when EEVEE or Workbench lacks a graphics context. Compare fine detail without denoising. For clay comparisons, override materials in a review copy.
 - Previews bypass compositing, sequencer, stereo and borders. Verify delivery with actual project settings. Factory startup and disabled auto-execution can affect add-ons and scripted rigs. Check deformation in an approved trusted setup.
-- Base mesh counts miss subdivisions, procedural geometry, hair and simulations. Measure peak memory and render time on the intended device. Isolate heavy collections before reducing pixels further.
+
+## Benchmark a costly change
+
+Select a typical frame and a difficult one. Compare baseline and candidate on the same device with matching camera, resolution, renderer and cache state. Change one variable. Keep startup and warm render timings separate.
+
+- Record object count and evaluated triangles at the sampled frame, noting evaluation mode and instance counting. Track render-time geometry separately where available. Render subdivisions, procedural instances, hair, displacement and simulations can change the workload substantially.
+- Record texture memory where available, peak memory, seconds per frame, actual sampling and denoising settings. Note missing measurements. Similar triangle counts alone establish no speedup.
+- Compare matched crops at delivery pixel density and the whole frame at viewing size. Check a moving segment for shimmer, noise and detail loss before reducing samples or changing denoising. Keep expensive changes only when a visible gain justifies the measured cost.
+- Allocate geometry by projected size across the shot. Protect silhouettes, reflected shapes and shadow edges before subdividing distant or hidden surfaces. Isolate heavy collections and benchmark procedural shaders, transparency, transmission, volumes and displacement separately.
 
 ## Scaling and reuse
 
 For larger projects keep a small project-local record of the budget, paths, checks and repeatable commands. Use existing project rules where appropriate. Automate measurable failures in the build or render script, including missing required assets, invalid frames and exhausted disk budget. Treat possible waste as a prompt to investigate. Compare images and timings before accepting an optimization.
 
 - Build a small library of linked prototypes and instance them. Share materials and deformation caches. Vary transforms, phase or a few silhouettes deliberately. Avoid per-instance high-cost modifiers. Partition large environments into loadable regions while retaining the master world.
-- Separate source, generated assets, shot files, caches, previews and final frames. Track dependencies so a camera change only invalidates affected shots. Preserve originals and rollback versions. Clean only known disposable outputs within scope.
+- Track which shots depend on changed inputs. Reuse valid caches and rendered frames. For static holds, verify identical output including simulations, shutter intervals, animated textures, grain and compositing before repeating a frame. Preserve delivery frame count and timing. For audio-only edits reuse unchanged pictures and verify the new mix against them.
 - Measure a typical and a difficult frame. Estimate duration from measured time per frame times frame count, plus startup, cache and encoding costs. Estimate disk from measured bytes per frame times frames plus caches, intermediates and reserve. Measure at target resolution for a reliable estimate.
 - Start serially. On unified memory systems count CPU and GPU against the same pool. Increase concurrency only with measured headroom across active jobs. Reduce concurrent work or split batches if memory pressure, swap or heat rises. Keep lightweight requests small.
+
+## Extended projects and cleanup
+
+Keep the strongest editable version and its dependencies identifiable. Separate source, generated assets, shot files, caches, diagnostic renders and delivery frames. Preserve originals, approved outputs and rollback versions.
+
+When cleanup is in scope, measure storage first. Identify superseded sequences and check what can actually be regenerated. Check linked libraries, external assets, caches and other projects that may consume the same files. A clean missing-file report for one scene cannot establish that another project no longer uses an asset.
+
+Remove only known disposable outputs within scope. Keep uncertain dependencies and use recoverable storage for unique drafts unless permanent deletion is authorized. Reopen the retained project in a fresh Blender process after cleanup, check paths and render representative frames with production settings. Report measured storage before and after, remaining external dependencies and any unverified paths.
 
 ## Motion and final delivery
 

@@ -71,7 +71,22 @@ pnpm dlx skills add /path/to/agent-skills --agent codex --skill boy-scout
 展示同一帧修改前后的对比，并将修改后的场景另存为新文件。
 ```
 
-[预览脚本](skills/blender-production/scripts/preview) 需要 POSIX shell，并能通过 PATH 找到 Blender。每次运行都要使用新的输出目录。直接调用方式和预览限制见[制作与渲染指南](skills/blender-production/references/production.md)，画面问题可参考[视觉诊断指南](skills/blender-production/references/visual.md)。
+制作动画时，请说明希望观众先看到什么，提供已认可的参考作品，并注明时长限制。长期沿用的客户偏好可写进项目风格指南。如果只需要评审，请明确说明无需修改，并尽量提供带声音、可播放的预览。
+
+```text
+用 $blender-production 评审 teaser.mp4，不要修改文件。
+展厅要保留热闹的氛围，展览日期也要让人一眼看清。
+总时长保持六秒，哪里可以腾出时间让观众看清日期？
+检查音效和动作是否同步，指出问题出现的具体时间。
+```
+
+技能会根据制作阶段选择相应的检查方法。
+
+- **细化前**，按[美术指导](skills/blender-production/references/art-direction.md)检查视觉焦点，比较简化干扰元素前后的效果。按[环境搭建](skills/blender-production/references/environmental-construction.md)从其他角度检查支撑结构和预留空间。
+- **细化时**，按[灯光与材质](skills/blender-production/references/lighting-and-materials.md)核对画面中的光源对周边表面的影响。按[镜头与动画](skills/blender-production/references/cinematography.md)检查运镜、节奏、声音和结尾停留时间。
+- **交付前**，从[美术指导的角度复审](skills/blender-production/references/final-review.md)，按影响大小选出最多三个可见问题。获准修改时，智能体会先修正明确的问题，再对比渲染结果。仅评审时，则说明发现并建议验证方法。
+
+[预览脚本](skills/blender-production/scripts/preview) 需要 POSIX shell，并能通过 PATH 找到 Blender。每次运行都要使用新的输出目录。直接调用方式、预览限制、渲染性能测试和项目清理方法见[制作与渲染指南](skills/blender-production/references/production.md)，画面问题可参考[视觉诊断指南](skills/blender-production/references/visual.md)。
 
 本技能参考了[数字生命卡兹克的圆明园制作流程](https://x.com/Khazix0918/status/2133770464149623120)。
 

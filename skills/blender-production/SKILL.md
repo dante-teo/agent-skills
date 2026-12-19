@@ -5,13 +5,24 @@ description: Build, refine or critique editable Blender scenes, models and anima
 
 # Blender production
 
-Respect preview checkpoints. For critique, inspect without editing. For setup, stop after a save, reopen and test render. For edits, render a baseline and preserve approved assets, rigs, animation and color management in a versioned copy.
+Respect preview checkpoints. For critique, use the [art-director review](references/final-review.md) without editing. If renders are unavailable, distinguish likely risks from observed defects. For setup, stop after a save, reopen and test render. For edits, render a baseline and preserve approved assets, rigs, animation and color management in a versioned copy.
 
-Open references. Identify the focal point and features the viewer must see. Match framing before judging proportions. Separate documented details from inference.
+## Direct before building
 
-- **Blockout.** Save a hero camera that reveals defining details, including interiors. Check the silhouette at thumbnail size. Fit the entire subject with breathing room in each requested view. For a true profile, align an orthographic camera perpendicular to the principal plane.
-- **Construction.** Inspect a second angle for hidden intersections, floating parts, wall thickness and joint clearance. Check that supports meet the ground.
-- **Finish.** Use a broad key to describe form. Separate matte, glossy and metallic surfaces through roughness and reflections. Keep highlights off focal details. Check color, contact shadows and noise at delivery size.
+Read the brief, project preferences and approved work. Inspect supplied visual references. Read the guides below as their tasks arise. Separate documented requirements from inference. For [art direction](references/art-direction.md), decide what viewers should notice first, what supports it, what sets the atmosphere, where the eye can rest and what might compete. Give each major object a purpose.
+
+For animation, plan the [camera, attention and sound](references/cinematography.md) before keyframing. Check timing at normal speed with a cheap preview before polishing motion.
+
+## Test the blockout before detailing
+
+- Save a hero camera that reveals defining details, including interiors. Match framing before judging proportions. For full views leave breathing room. For a true profile align an orthographic camera perpendicular to the principal plane.
+- Render the silhouette at thumbnail size. Hide or simplify competing elements in a comparison and keep the stronger composition.
+- Inspect a second angle for intersections, floating parts, wall thickness, ground contact and joint clearance. Resolve [environmental supports and clearances](references/environmental-construction.md) before shading.
+- For [lighting and materials](references/lighting-and-materials.md), check how light describes form, separates surfaces and preserves focal details. Inspect color, contact shadows and noise at delivery size.
+
+## Render and review
+
+Consult [production](references/production.md) for direct invocation, animation rendering, scaling, export or cleanup.
 
 Start small with one process. Work in the artwork project. Reopen the saved scene in a fresh process and render all views together. Use the project renderer or this example with SKILL set to the installed directory, actual camera names and a new output folder.
 
@@ -19,6 +30,6 @@ Start small with one process. Work in the artwork project. Reopen the saved scen
 sh "$SKILL/scripts/preview" work/v01.blend --out reviews/v01 --edge 384 --samples 16 --denoise --camera Hero --camera Side
 ```
 
-Open the PNGs and compare against the brief and best prior images. Fix the largest mismatch and repeat the same views. Keep only improvements. Show milestone images and disclose unverified results. Deliver the editable project and requested outputs.
+Open the PNGs. Compare with the brief and best prior images. Use [visual diagnosis](references/visual.md) for subject-specific checks or stalled revisions.
 
-Consult [visual diagnosis](references/visual.md) for subject-specific checks or stalled revisions, and [production](references/production.md) for animation, scaling, export or direct Blender invocation.
+Before showing a significant revision, switch from builder to [art director](references/final-review.md). Rank up to three visible weaknesses by viewer impact. Within scope, fix the largest clear mismatch first, rerender the same views and retain only improvements. Stop when the brief is met. Show milestone images, disclose unverified results and deliver the editable project and requested outputs.

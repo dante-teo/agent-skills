@@ -74,7 +74,22 @@ camera and materials fixed. Show the same frame before and after, and
 save the revision as a separate file.
 ```
 
-The [preview launcher](skills/blender-production/scripts/preview) uses a POSIX shell and Blender on PATH. Each run needs a new output directory. See [production and rendering](skills/blender-production/references/production.md) for direct invocation and preview limits, or [visual diagnosis](skills/blender-production/references/visual.md) for troubleshooting.
+For animation, share the intended focal point, approved references and any timing constraints. Keep recurring client preferences in the project’s style guide. For feedback without edits, request a critique and supply a playable preview with sound when available.
+
+```text
+Use $blender-production to critique teaser.mp4 without editing it.
+The room should feel busy, but the exhibition date must be easy to read.
+Within six seconds, where could we give the date more time? Check the
+sound cues against the action and point to specific moments.
+```
+
+The skill uses different checks as the work progresses.
+
+- **Before detailing**, [art direction](skills/blender-production/references/art-direction.md) tests what draws the eye and whether simplifying a competing element helps. [Environmental construction](skills/blender-production/references/environmental-construction.md) checks supports and clearances from another angle.
+- **During refinement**, [lighting and materials](skills/blender-production/references/lighting-and-materials.md) compares visible lights with their effect on nearby surfaces. [Cinematography](skills/blender-production/references/cinematography.md) covers camera moves, pacing, sound and the final hold.
+- **Before handoff**, the [art-director review](skills/blender-production/references/final-review.md) ranks up to three visible issues by impact. For authorized edits, the agent corrects clear problems and compares renders again. For critique, it reports findings and suggested tests.
+
+The [preview launcher](skills/blender-production/scripts/preview) uses a POSIX shell and Blender on PATH. Each run needs a new output directory. See [production and rendering](skills/blender-production/references/production.md) for direct invocation, preview limits, render benchmarks and project cleanup, or [visual diagnosis](skills/blender-production/references/visual.md) for troubleshooting.
 
 Adapted from [数字生命卡兹克’s Yuanmingyuan workflow](https://x.com/Khazix0918/status/2133770464149623120).
 
