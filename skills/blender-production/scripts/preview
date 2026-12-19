@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+if [ "$#" -lt 1 ]; then
+    echo "usage: $0 SCENE.blend --out NEW_DIRECTORY [options]" >&2
+    exit 2
+fi
+scene=$1
+shift
+script=$(dirname "$0")/review.py
+exec blender -b --factory-startup -Y "$scene" -t 2 --python-exit-code 1 -P "$script" -- "$@"

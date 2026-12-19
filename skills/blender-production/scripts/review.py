@@ -1,6 +1,7 @@
-"""Run in a disposable background Blender process. Never save the loaded scene."""
 import argparse
+from array import array
 from collections import Counter
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -32,7 +33,36 @@ def audit(scene):
     }
 
 
+def inspect_preview(path, size, seen):
+    image = bpy.data.images.load(str(path), check_existing=False)
+    try:
+        if list(image.size) != size or not image.has_data:
+            raise RuntimeError(f"Invalid preview: {path}")
+        pixels = array("f", [0]) * len(image.pixels)
+        image.pixels.foreach_get(pixels)
+        digest = hashlib.sha256(pixels).digest()
+        if digest in seen:
+            return f"Identical to {seen[digest]}"
+        seen[digest] = path.name
+        if pixels == pixels[:4] * (len(pixels) // 4):
+            return "Uniform image"
+    finally:
+        bpy.data.images.remove(image)
+
+
+def select_engine(render, name):
+    if name == "eevee":
+        try:
+            render.engine = "BLENDER_EEVEE"
+        except TypeError:
+            render.engine = "BLENDER_EEVEE_NEXT"
+    else:
+        render.engine = {"cycles": "CYCLES", "workbench": "BLENDER_WORKBENCH"}[name]
+
+
 def main():
+    if not bpy.app.background:
+        raise RuntimeError("Use Blender background mode (-b)")
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--camera", action="append", help="Repeat for multiple angles")
@@ -42,9 +72,13 @@ def main():
     parser.add_argument("--samples", type=int, default=8, help="Cycles sample cap")
     parser.add_argument("--denoise", action="store_true", help="Denoise Cycles previews")
     parser.add_argument("--audit-only", action="store_true")
+    parser.add_argument("--min-free-bytes", type=int, default=0)
+    parser.add_argument("--require-file", type=Path, action="append", default=[])
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     if min(args.edge, args.samples) < 1:
         parser.error("edge and samples must be positive")
+    if args.min_free_bytes < 0:
+        parser.error("--min-free-bytes must be nonnegative")
     if not bpy.data.filepath:
         parser.error("Load a saved .blend first")
     scene = bpy.context.scene
@@ -54,18 +88,42 @@ def main():
                   available_cameras=[o.name for o in scene.objects if o.type == "CAMERA"],
                   previews=[])
     args.out.mkdir(parents=True, exist_ok=False)
-    report["free_bytes"] = shutil.disk_usage(args.out).free
+    report["missing_required"] = [str(p) for p in args.require_file if not p.is_file()]
+    report["min_free_bytes"] = args.min_free_bytes
 
     def record():
-        (args.out / "review.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+        temp = args.out / "review.json.tmp"
+        temp.write_text(json.dumps(report, indent=2), encoding="utf-8")
+        temp.replace(args.out / "review.json")
 
+    def fail(message):
+        report["error"] = message
+        record()
+        parser.error(message)
+
+    def check_space():
+        report["free_bytes"] = shutil.disk_usage(args.out).free
+        if report["free_bytes"] < args.min_free_bytes:
+            fail(f"Insufficient disk space: {report['free_bytes']} bytes free, "
+                 f"{args.min_free_bytes} required")
+
+    check_space()
+    if report["missing_required"]:
+        fail("Missing required files: " + ", ".join(report["missing_required"]))
     record()
     if args.audit_only:
         return
 
+    limits = scene.bl_rna.properties["frame_current"]
+    for frame in args.frames or []:
+        if not limits.hard_min <= frame <= limits.hard_max:
+            fail(f"Frame {frame} outside Blender limits")
+    for name in args.camera or []:
+        if name not in report["available_cameras"]:
+            fail(f"Missing camera {name!r}. See review.json")
+
     render = scene.render
-    render.engine = {"cycles": "CYCLES", "eevee": "BLENDER_EEVEE",
-                     "workbench": "BLENDER_WORKBENCH"}[args.engine]
+    select_engine(render, args.engine)
     if args.engine == "cycles":
         scene.cycles.device = "CPU"
         scene.cycles.samples = args.samples
@@ -88,24 +146,34 @@ def main():
     if args.camera:
         for marker in scene.timeline_markers:
             marker.camera = None
-    for frame in args.frames or [scene.frame_current]:
+    frames = args.frames or [scene.frame_current]
+    report["expected_previews"] = len(frames) * len(args.camera or [None])
+    report["warnings"] = {}
+    record()
+    seen = {}
+    for frame in frames:
         scene.frame_set(frame)
         for name in args.camera or [None]:
             camera = scene.objects.get(name) if name else scene.camera
             if not camera or camera.type != "CAMERA":
-                parser.error(f"Missing camera {name or '(active)'}. See review.json")
+                fail(f"Missing camera {name or '(active)'}. See review.json")
             scene.camera = camera
             filename = f"view-{len(report['previews']):03d}-f{frame}.png"
             target = (args.out / filename).resolve()
             render.filepath = str(target)
+            check_space()
             start = time.perf_counter()
             result = bpy.ops.render.render(write_still=True)
+            elapsed = time.perf_counter() - start
             if scene.camera != camera:
-                raise RuntimeError(f"Camera changed unexpectedly at {frame}")
+                fail(f"Camera changed unexpectedly at {frame}")
             if "FINISHED" not in result or not target.is_file() or not target.stat().st_size:
-                raise RuntimeError(f"Render failed for {camera.name} at {frame}")
+                fail(f"Render failed for {camera.name} at {frame}")
+            warning = inspect_preview(target, report["size"], seen)
+            if warning:
+                report["warnings"][filename] = warning
             report["previews"].append(dict(file=filename, frame=frame, camera=scene.camera.name,
-                                           seconds=round(time.perf_counter() - start, 3)))
+                                           seconds=round(elapsed, 3)))
             record()
 
 

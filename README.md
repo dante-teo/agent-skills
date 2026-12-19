@@ -1,109 +1,72 @@
 # Agent Skills
 
-A collection of reusable skills for AI coding agents, installable with the
-[Skills CLI](https://github.com/vercel-labs/skills).
+English · [简体中文](README.zh-CN.md)
 
-## Available skills
+| Skill | When to use it |
+| --- | --- |
+| [Boy Scout](skills/boy-scout/SKILL.md) | Clean up a pending change and its direct dependencies while preserving observable behavior, including errors. |
+| [Reshape](skills/reshape/SKILL.md) | Turn a series of patches into one coherent implementation across files, guided by the latest requirements. |
+| [Blender Production](skills/blender-production/SKILL.md) | Build, refine or critique editable Blender scenes and animations using rendered comparisons. |
 
-### `boy-scout`
+Both coding skills require explicit invocation. Choose Boy Scout when the design works and needs local cleanup. Choose Reshape when the design itself needs another pass.
 
-Cleans up and refactors your current uncommitted changes and directly affected
-code while preserving behavior. It improves structure and reliability, uses
-functional patterns where they make code easier to follow or test, and favors
-reuse that serves a current need. It verifies the result.
+## Install
 
-This skill runs only when you explicitly ask your agent to use it.
+Use pnpm with a compatible Node.js release. The [Skills CLI](https://github.com/vercel-labs/skills) version tested here, 1.5.22, requires Node.js 22.20.0 or newer.
 
-### `reshape`
-
-Reworks your uncommitted changes into one coherent implementation after rounds
-of implementation and patches. It reads the full pending change, recovers the
-intended final behavior, and rethinks the affected design across files while
-preserving accepted requirements and unrelated work.
-
-Use `boy-scout` for focused cleanup and refactoring. Use `reshape` when the
-implementation needs to be reconsidered as a whole. Both skills require explicit
-invocation.
-
-### `blender-production`
-
-Builds and refines editable Blender models, scenes and animations. The agent
-compares rendered views against the brief, fixes visible problems and checks
-the saved project. The included Python helper runs inside Blender.
-
-See the [workflow](skills/blender-production/SKILL.md), [visual troubleshooting
-guide](skills/blender-production/references/visual.md) and [preview and render
-settings](skills/blender-production/references/production.md).
-
-Adapted from [数字生命卡兹克’s Yuanmingyuan workflow](https://x.com/Khazix0918/status/2133770464149623120).
-
-## Installation
-
-The Skills CLI requires Node.js 18 or newer. You do not need to install the CLI
-globally; run it with `pnpm dlx`.
-
-Install `boy-scout` in the current project:
+From the project where you want to use the skills, install all three for Codex.
 
 ```sh
-pnpm dlx skills add dante-teo/agent-skills --skill boy-scout
+pnpm dlx skills add dante-teo/agent-skills --agent codex --skill boy-scout reshape blender-production
 ```
 
-Install `reshape` in the current project:
+For one skill, keep just its name after `--skill`. Omit `--agent codex` to choose another agent. Add `--global` to install across projects or `--yes` to skip prompts.
+
+To try unpublished changes, replace the GitHub source with the path to your local checkout.
 
 ```sh
-pnpm dlx skills add dante-teo/agent-skills --skill reshape
+pnpm dlx skills add /path/to/agent-skills --agent codex --skill boy-scout
 ```
 
-From your artwork project, install `blender-production` for Codex from GitHub
-once the skill is published.
+Each installation includes the selected skill's instructions, agent metadata and any runtime helpers or reference guides it uses. Repository tests, evaluation fixtures and CI files stay outside the skill packages.
 
-```sh
-pnpm dlx skills add dante-teo/agent-skills --skill blender-production --agent codex
+## Use in Codex
+
+### Boy Scout
+
+```text
+Use $boy-scout to clean up my uncommitted changes. Preserve the public API
+and error behavior. Show me what you verified.
 ```
 
-To try unpublished changes, run this command from the root of this checkout.
-Add `--global` to use the local skill in other projects.
+The [behavior probe](skills/boy-scout/scripts/probe.py) uses Python 3. JavaScript modules also need Node.js. The agent runs the same examples before and after editing, comparing return values and exceptions. It varies nested inputs and pairs invalid records to check which error occurs first.
 
-```sh
-pnpm dlx skills add . --skill blender-production --agent codex
+- Use small synthetic examples. The probe imports the module and calls functions repeatedly. Its temporary JSON file contains inputs, outputs and error details.
+- Use the probe only for deterministic functions that are safe to repeat. For code that writes files, calls services, uses complex objects or runs in other languages, use the project's own tests with isolated dependencies.
+- A match covers the sampled calls. Keep existing tests for behavior outside those examples. If a comparison fails, inspect the difference before accepting the refactor.
+
+### Reshape
+
+```text
+Use $reshape to consolidate the pending changes across the API and UI.
+The latest requirement is that an empty selection clears the filter.
+Keep the existing API and leave unrelated edits alone.
 ```
 
-If you omit `--agent`, the CLI prompts you to choose which agents should
-receive the skill.
+Tell the agent which decisions supersede earlier patches. Reshape reviews staged, unstaged and relevant new files, updates affected tests and documentation, and leaves the result uncommitted.
 
-To make the skill available across all of your projects, add `--global`:
+### Blender Production
 
-```sh
-pnpm dlx skills add dante-teo/agent-skills --skill boy-scout --global
-```
-
-You can also select an agent directly. For example, to install it for Codex:
-
-```sh
-pnpm dlx skills add dante-teo/agent-skills --skill boy-scout --agent codex
-```
-
-Add `--yes` to any install command to accept the default choices without
-interactive prompts.
-
-## Usage
-
-### Blender production
-
-Open the artwork project in Codex. Check that `blender --version` works or
-give Codex the executable path. The helper uses Blender’s bundled Python.
-The agent needs to be able to open images to judge the renders.
-
-For a lightweight test, try this prompt.
+Make sure `blender --version` works or give the agent the executable path. The helper runs inside Blender using its bundled Python. The agent needs image access to review the renders.
 
 ```text
 Use $blender-production to make a tiny celadon espresso cup with a gold
-rim and heart latte art. Check the handle from above and show me a polished
-three-quarter view. Use one Blender process, two CPU threads and 384 px
-previews. Stop before a full-resolution render.
+rim and heart latte art. Check the handle from above and show a polished
+three-quarter view. Use one process, two CPU threads and 384 px previews.
+Stop before a full-resolution render.
 ```
 
-For an existing scene, name the file, the visible problem and what to preserve.
+For an existing scene, specify what to preserve and where to save the revision.
 
 ```text
 Use $blender-production to improve the lighting in studio.blend. Keep the
@@ -111,57 +74,26 @@ camera and materials fixed. Show the same frame before and after, and
 save the revision as a separate file.
 ```
 
-### Code cleanup and refactoring
+The [preview launcher](skills/blender-production/scripts/preview) uses a POSIX shell and Blender on PATH. Each run needs a new output directory. See [production and rendering](skills/blender-production/references/production.md) for direct invocation and preview limits, or [visual diagnosis](skills/blender-production/references/visual.md) for troubleshooting.
 
-After making code changes, explicitly ask for `boy-scout`.
+Adapted from [数字生命卡兹克’s Yuanmingyuan workflow](https://x.com/Khazix0918/status/2133770464149623120).
 
-```text
-Use the boy-scout skill to clean up and refactor my uncommitted changes and directly affected code.
-```
+## Manage installations
 
-The skill starts from the current Git diff and can refactor direct callers and
-callees when it makes the affected code easier to follow, test, or reuse. It
-prefers removing more lines than it adds when the code genuinely gets simpler,
-and keeps additions that deliver a concrete improvement.
-
-To reshape the entire pending implementation:
-
-```text
-Use the reshape skill to rework all my uncommitted changes into one coherent implementation, preserving the intended final behavior.
-```
-
-In Codex, you can invoke it directly as `$reshape`. It can replace patch-heavy
-structure across the affected files; it has no line-count reduction target.
-It verifies the result and leaves the changes uncommitted.
-
-## Managing the skills
-
-Check whether installed skills have updates:
+List project skills, update one, or remove it. Substitute any installed skill name. For a global installation, use `--global` in place of `--project` on update and add `--global` to list or remove.
 
 ```sh
-pnpm dlx skills check
-```
-
-Update installed skills:
-
-```sh
-pnpm dlx skills update
-```
-
-Remove the project-scoped installation:
-
-```sh
+pnpm dlx skills list
+pnpm dlx skills update boy-scout --project
 pnpm dlx skills remove boy-scout
 ```
 
-For a global installation, include `--global` when removing it:
+## For contributors
+
+Run the suite from the repository root with Python 3, PyYAML, Node.js and Blender available.
 
 ```sh
-pnpm dlx skills remove boy-scout --global
+python3 -B -m unittest discover -s tests -v
 ```
 
-Use `reshape` or `blender-production` in place of `boy-scout` in the global,
-agent-specific, and removal examples above.
-
-For all commands and supported agents, see the
-[Skills CLI documentation](https://github.com/vercel-labs/skills#readme).
+Keep development fixtures in `tests/` or `eval/`. The [package checks](tests/test_skills.py) reject unexpected files and symlinks under `skills/`. Update the allowlist when intentionally shipping a new runtime file.

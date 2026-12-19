@@ -1,35 +1,19 @@
 # Production and rendering
 
-## Local preview and audit
+## Preview and audit
 
-Run the helper in a fresh background process on a saved .blend. It leaves the source on disk unchanged. Use an absolute output path if the working directory is uncertain. The command in SKILL.md disables automatic script execution. Scripted rigs may need an approved trusted setup. Check the actual deformation.
-
-### Inspect an existing project without rendering
-
-Run from the artwork project. Set `SKILL` to the installed skill folder and substitute your own scene path. Keep the standalone `--` so Blender passes the remaining arguments to the helper.
+The [launcher](../scripts/preview) uses Blender on PATH. On systems without a POSIX shell, or with a custom Blender path, invoke the [helper](../scripts/review.py) directly in a fresh process.
 
 ```sh
-SKILL="/absolute/path/to/blender-production"
 blender -b --factory-startup -Y work/v01.blend -t 2 --python-exit-code 1 \
-  -P "$SKILL/scripts/review.py" -- --out reviews/audit-v01 --audit-only
+  -P "$SKILL/scripts/review.py" -- --out reviews/v01 --frames 12 13 14
 ```
 
-Open `reviews/audit-v01/review.json`. Use names from `available_cameras` in the [preview command](../SKILL.md). Choose a fresh output directory for every run, including retries. The helper refuses to overwrite an existing directory.
-
-### Read the results
-
-- An audit writes JSON only. A preview adds one PNG per requested frame and camera combination. For example, two cameras and three frames produce six images. Omit `--frames` to use the saved current frame.
-- Check the `previews` entries for the actual camera, frame, filename and render time. The helper writes the report before rendering and updates it after each image. If Blender stops early, check the exit status and compare completed entries with the requested views before accepting the run.
-- If two views look identical, check the camera names and transforms. Timeline camera markers can switch views on a cut. The helper temporarily unbinds them when explicit cameras are supplied. Omit `--camera` when testing the cuts themselves.
-- If a path breaks after moving a file, check whether it was relative to the original .blend. Resolve it from the original location, then use Blender’s Save As with relative path remapping or pack eligible resources. Reopen the relocated file and repeat the audit.
-
-### Choose a preview budget
-
-- Default previews use CPU Cycles, 640 px longest edge, 8 samples and no denoising. Lower pixel count does little for heavy geometry or simulations. Isolate a collection first if needed. Use the same settings for comparisons. Check fine detail again without `--denoise`.
-- `--engine workbench` and `--engine eevee` require a compatible Blender build and graphics context. If unavailable use the CPU default. For clay, set solid studio shading or a neutral material override in a review copy. Workbench alone may retain material colors.
-- Previews bypass compositing, sequencer, stereo and render borders. They use the active scene, keep its view transform and render PNGs. Explicit cameras override timeline cuts. For delivery checks use the real project settings including compositing, drivers, color pipeline and intended render device.
-- Compare each new `review.json` to the prior one. Check object and shared mesh counts, largest base meshes, modifiers, file size, free space, render times and reported missing paths. Investigate jumps before expanding. Resolve sequence patterns, UDIM tiles, linked libraries and unused paths individually. Block delivery on confirmed missing required inputs.
-- Base counts omit evaluated subdivisions, procedural geometry, hair and simulation costs. Inspect those separately. Check largest textures, duplicate mesh data, uncached simulations, load time and actual peak memory from Blender logs and system monitors. Confirm hardware acceleration with a real test on the intended device. Never infer GPU use from device availability.
+- Omit cameras to follow timeline cuts. Repeat `--camera` for fixed views. Use `--audit-only` to list cameras and costs without rendering. Each run needs a new directory.
+- Check exit status and `review.json` for incomplete previews, missing assets and warnings. Identical frames can be intentional. Verify sequence patterns, UDIMs and linked libraries before treating missing paths as errors. Use repeated `--require-file` for known inputs and `--min-free-bytes` for a disk reserve.
+- CPU Cycles is the fallback when EEVEE or Workbench lacks a graphics context. Compare fine detail without denoising. For clay comparisons, override materials in a review copy.
+- Previews bypass compositing, sequencer, stereo and borders. Verify delivery with actual project settings. Factory startup and disabled auto-execution can affect add-ons and scripted rigs. Check deformation in an approved trusted setup.
+- Base mesh counts miss subdivisions, procedural geometry, hair and simulations. Measure peak memory and render time on the intended device. Isolate heavy collections before reducing pixels further.
 
 ## Scaling and reuse
 
