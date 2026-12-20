@@ -2,6 +2,8 @@
 
 Start with the image. Cover the fine detail or shrink it until only the largest masses remain. Can you identify the subject, gesture and focal point? If the answer is unclear, check camera position, value grouping and overlaps before shader work.
 
+If revisions keep changing the finish while the same defect survives, return to the strongest version and the reference. Predict what would differ under another explanation. For example, if a panel seam still reads as paint after texture edits, remove the texture and rake light across the join. If the relief disappears too, try overlapping separate panels in a small study. If the edge already catches light, investigate reflection placement instead. Compare both constructions under the original shot lighting before committing.
+
 ## Quick experiments
 
 | Visible problem | Cheap test | Correction to try |

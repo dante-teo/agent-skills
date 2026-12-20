@@ -9,15 +9,18 @@ Respect preview checkpoints. For critique, use the [art-director review](referen
 
 ## Direct before building
 
-Read the brief, project preferences and approved work. Inspect supplied visual references. Read the guides below as their tasks arise. Separate documented requirements from inference. For [art direction](references/art-direction.md), decide what viewers should notice first, what supports it, what sets the atmosphere, where the eye can rest and what might compete. Give each major object a purpose.
+Read the brief, project preferences and approved work. In visual references, trace the joins, overlaps and changes of direction that make the subject recognizable. Treat hidden construction as a hypothesis. Read the guides below as their tasks arise. Separate documented requirements from inference. For [art direction](references/art-direction.md), decide what viewers should notice first, what supports it, what sets the atmosphere, where the eye can rest and what might compete. Give each major object a purpose.
 
 For animation, plan the [camera, attention and sound](references/cinematography.md) before keyframing. Check timing at normal speed with a cheap preview before polishing motion.
+
+For a local edit, inspect shared data first (including material slots and nested node groups). Copy only what needs independent editing. Compare the change in context. Skip unrelated blockout studies.
 
 ## Test the blockout before detailing
 
 - Save a hero camera that reveals defining details, including interiors. Match framing before judging proportions. For full views leave breathing room. For a true profile align an orthographic camera perpendicular to the principal plane.
 - Render the silhouette at thumbnail size. Hide or simplify competing elements in a comparison and keep the stronger composition.
 - Inspect a second angle for intersections, floating parts, wall thickness, ground contact and joint clearance. Resolve [environmental supports and clearances](references/environmental-construction.md) before shading.
+- For [hair, fur and fibers](references/fibers.md), establish attachment and flow before strand detail.
 - For [lighting and materials](references/lighting-and-materials.md), check how light describes form, separates surfaces and preserves focal details. Inspect color, contact shadows and noise at delivery size.
 
 ## Render and review

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 320" width="600" height="320">
+  <defs>
+    <g id="head">
+      <ellipse cx="150" cy="190" rx="103" ry="111" fill="#efba91"/>
+      <g fill="#392837">
+        <ellipse cx="115" cy="247" rx="7" ry="10"/>
+        <ellipse cx="185" cy="247" rx="7" ry="10"/>
+        <path d="M138 268 Q150 276 162 268 Q150 282 138 268"/>
+        <ellipse cx="150" cy="59" rx="58" ry="47"/>
+      </g>
+      <path d="M105 59 Q127 1 192 43 M112 66 Q160 12 194 56" fill="none" stroke="#956056" stroke-width="6"/>
+      <path fill="#523441" d="M49 232 C4 126 81 66 150 65 C229 65 292 145 251 232 Q216 198 150 205 Q82 198 49 232"/>
+      <path d="M103 204 Q79 114 140 72 M128 202 Q109 131 146 73 M151 205 Q138 143 153 73 M177 203 Q192 115 160 75 M198 204 Q225 132 168 74" fill="none" stroke="#b27865" stroke-width="6"/>
+    </g>
+    <path id="a" d="M52 222 Q18 116 117 77 M68 211 Q36 117 125 77 M84 205 Q56 120 133 76"/>
+    <g id="b">
+      <path d="M91 209 Q61 129 127 78" stroke="#291c2b" stroke-width="8"/>
+      <path d="M83 198 Q63 194 49 227 M78 176 Q53 171 39 202 M78 151 Q48 151 36 171 M86 124 Q67 122 46 135 M99 101 Q88 98 69 107"/>
+    </g>
+  </defs>
+  <rect width="600" height="320" fill="#faf3e6"/>
+  <use xlink:href="#head"/>
+  <use xlink:href="#head" x="300"/>
+  <g fill="none" stroke="#b27865" stroke-width="6">
+    <use xlink:href="#a"/>
+    <use xlink:href="#a" transform="translate(300 0) scale(-1 1)"/>
+    <use xlink:href="#b" x="300"/>
+    <use xlink:href="#b" transform="translate(600 0) scale(-1 1)"/>
+  </g>
+  <path fill="#523441" d="M348 183 Q322 187 318 215 Q330 193 348 196 M354 204 Q332 208 330 238 Q340 215 358 213 M544 170 Q567 169 579 193 Q561 177 547 181 M546 190 Q569 198 570 229 Q559 203 547 202 M542 209 Q564 217 557 241 Q555 220 539 218"/>
+</svg>
