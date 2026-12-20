@@ -15,4 +15,13 @@ For a small asset, inspect the relevant views and finish. For a sequence, also i
 
 Rank up to three concrete weaknesses by their effect on comprehension, mood or fidelity. Locate each in a view or time range. Leave the list empty if warranted. For example, “the bright handle draws the eye through the entire title hold” suggests a matched test with a dimmer reflection.
 
+For a local change, compare the reopened revision against the baseline at the same frame, including nearby surfaces and approved features outside the edit.
+
+For rig or timing risks, compare both files at extreme poses, contacts and either side of cuts. After `scene.frame_set(f)`, get `depsgraph = bpy.context.evaluated_depsgraph_get()` and compare protected world transforms.
+
+- For a camera or object control, sample `obj.evaluated_get(depsgraph).matrix_world.copy()`.
+- For a pose bone, evaluate its armature object with `arm_eval = armature.evaluated_get(depsgraph)` and sample `arm_eval.matrix_world @ arm_eval.pose.bones[name].matrix`. A stationary armature can still have moving bones.
+
+Check camera bindings and relevant action assignments, key times, values and interpolation where retiming could escape the sampled views.
+
 For authorized edits, correct clear problems before asking for feedback. Isolate one cause, compare the same views or playback interval and recheck the full composition for regressions. Respect approval stops. For critique, report evidence and proposed tests without editing. Leave genuine taste choices to the user and explain the visible tradeoff. Show the strongest result and identify any review that could not be performed.

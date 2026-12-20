@@ -14,6 +14,7 @@ CLIENT_FILES = {
         "references/art-direction.md",
         "references/cinematography.md",
         "references/environmental-construction.md",
+        "references/fibers.md",
         "references/final-review.md",
         "references/lighting-and-materials.md",
         "references/visual.md",

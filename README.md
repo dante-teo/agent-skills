@@ -85,7 +85,7 @@ sound cues against the action and point to specific moments.
 
 The skill uses different checks as the work progresses.
 
-- **Before detailing**, [art direction](skills/blender-production/references/art-direction.md) tests what draws the eye and whether simplifying a competing element helps. [Environmental construction](skills/blender-production/references/environmental-construction.md) checks supports and clearances from another angle.
+- **Before detailing**, [art direction](skills/blender-production/references/art-direction.md) tests what draws the eye and whether simplifying a competing element helps. [Environmental construction](skills/blender-production/references/environmental-construction.md) checks supports and clearances from another angle. For [hair, fur and fibers](skills/blender-production/references/fibers.md), trace growth and coverage before adding strands.
 - **During refinement**, [lighting and materials](skills/blender-production/references/lighting-and-materials.md) compares visible lights with their effect on nearby surfaces. [Cinematography](skills/blender-production/references/cinematography.md) covers camera moves, pacing, sound and the final hold.
 - **Before handoff**, the [art-director review](skills/blender-production/references/final-review.md) ranks up to three visible issues by impact. For authorized edits, the agent corrects clear problems and compares renders again. For critique, it reports findings and suggested tests.
 

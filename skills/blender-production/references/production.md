@@ -14,6 +14,14 @@ blender -b --factory-startup -Y work/v01.blend -t 2 --python-exit-code 1 \
 - CPU Cycles is the fallback when EEVEE or Workbench lacks a graphics context. Compare fine detail without denoising. For clay comparisons, override materials in a review copy.
 - Previews bypass compositing, sequencer, stereo and borders. Verify delivery with actual project settings. Factory startup and disabled auto-execution can affect add-ons and scripted rigs. Check deformation in an approved trusted setup.
 
+## Target the preview
+
+Use a small frame for silhouette. If a join disappears between fixed views, orbit a temporary camera around the stationary subject in a review copy, keeping lens, distance and lights fixed. Timeline cuts can override the active camera during rendering. Pass the orbit camera by name with `--camera` for helper previews. For native renders, unbind camera markers only in the review copy and set the orbit camera active. Stop at revealing angles unless continuous rotation helps judge the transition.
+
+For a small detail in a costly shot, use the project renderer with a camera render region (Ctrl-B in camera view) at delivery resolution. Include margin for motion and filtering. Keep offscreen reflectors, shadow casters and indirect light contributors. If excluding collections for speed, compare one matched region with everything enabled first. Check the full frame for effects that sample beyond the border. Keep temporary overrides in an unsaved session with separate output paths, including compositor file outputs.
+
+For motion, sample the approach, overlap and reveal using timeline cameras. Interpolation can merge fine crossing edges or invent newly exposed surfaces. Compare with native frames at playback speed and keep native rendering through failures.
+
 ## Benchmark a costly change
 
 Select a typical frame and a difficult one. Compare baseline and candidate on the same device with matching camera, resolution, renderer and cache state. Change one variable. Keep startup and warm render timings separate.

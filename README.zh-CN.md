@@ -82,7 +82,7 @@ pnpm dlx skills add /path/to/agent-skills --agent codex --skill boy-scout
 
 技能会根据制作阶段选择相应的检查方法。
 
-- **细化前**，按[美术指导](skills/blender-production/references/art-direction.md)检查视觉焦点，比较简化干扰元素前后的效果。按[环境搭建](skills/blender-production/references/environmental-construction.md)从其他角度检查支撑结构和预留空间。
+- **细化前**，按[美术指导](skills/blender-production/references/art-direction.md)检查视觉焦点，比较简化干扰元素前后的效果。按[环境搭建](skills/blender-production/references/environmental-construction.md)从其他角度检查支撑结构和预留空间。处理[头发、皮毛和纤维](skills/blender-production/references/fibers.md)时，先检查生长方向和覆盖范围，再添加单根细丝。
 - **细化时**，按[灯光与材质](skills/blender-production/references/lighting-and-materials.md)核对画面中的光源对周边表面的影响。按[镜头与动画](skills/blender-production/references/cinematography.md)检查运镜、节奏、声音和结尾停留时间。
 - **交付前**，从[美术指导的角度复审](skills/blender-production/references/final-review.md)，按影响大小选出最多三个可见问题。获准修改时，智能体会先修正明确的问题，再对比渲染结果。仅评审时，则说明发现并建议验证方法。
 
